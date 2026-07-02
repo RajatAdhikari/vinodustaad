@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairstylist Vinod | Premium Salon & Academy</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        dark: '#0a0a0a',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        /* Floating WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        @media (min-width: 768px) {
+            .whatsapp-btn {
+                bottom: 30px;
+                right: 30px;
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div id="canvas-container"></div>
+
+    <nav class="fixed w-full z-50 glass-panel py-4 px-6 md:px-8 flex justify-between items-center">
+        <h1 class="font-serif text-xl md:text-2xl font-semibold tracking-wider text-gold">HAIRSTYLIST VINOD</h1>
+        <div class="space-x-6 hidden md:block text-sm uppercase tracking-widest">
+            <a href="#services" class="hover:text-gold transition">Services</a>
+            <a href="#academy" class="hover:text-gold transition">Academy</a>
+            <a href="#portfolio" class="hover:text-gold transition">Portfolio</a>
+        </div>
+        <a href="https://wa.me/919310727939" target="_blank" class="px-4 py-2 md:px-6 md:py-2 border border-gold text-gold hover:bg-gold hover:text-black transition uppercase text-[10px] md:text-xs tracking-wider">Book Now</a>
+    </nav>
+
+    <section class="min-h-screen flex items-center justify-center text-center px-4 pt-20">
+        <div class="max-w-4xl gs-reveal w-full">
+            <h2 class="text-gold uppercase tracking-[0.2em] md:tracking-[0.3em] text-xs md:text-sm mb-4">Elevate Your Craft. Transform Your Style.</h2>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl mb-6 leading-tight">Mastering the Art of <br><span class="italic text-gray-300">Premium Haircare</span></h1>
+            <p class="text-base sm:text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-light px-2">
+                Experience high-end salon transformations or master the techniques yourself. Hairstylist Vinod bridges the gap between elite styling and world-class education.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center w-full px-4 sm:px-0">
+                <a href="#services" class="w-full sm:w-auto px-6 py-4 bg-gold text-black uppercase tracking-widest text-xs md:text-sm font-semibold hover:bg-white transition">Book a Transformation</a>
+                <a href="#academy" class="w-full sm:w-auto px-6 py-4 border border-white text-white uppercase tracking-widest text-xs md:text-sm font-semibold hover:bg-white hover:text-black transition">Join the Academy</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-16 md:py-24 px-4 md:px-12 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+            <div class="glass-panel p-8 md:p-12 text-center gs-reveal rounded-sm">
+                <i class="fa-solid fa-scissors text-3xl md:text-4xl text-gold mb-6"></i>
+                <h3 class="font-serif text-2xl md:text-3xl mb-4">The Salon Experience</h3>
+                <p class="text-sm md:text-base text-gray-400 mb-8 font-light">
+                    Step into a world of tailored luxury. From precision cuts to advanced color transformations, experience bespoke styling designed to enhance your natural beauty and command attention.
+                </p>
+                <a href="https://wa.me/919310727939" target="_blank" class="inline-block px-6 py-3 border border-gold text-gold hover:bg-gold hover:text-black transition uppercase text-xs tracking-wider w-full sm:w-auto">Book Salon Service</a>
+            </div>
+
+            <div id="academy" class="glass-panel p-8 md:p-12 text-center gs-reveal rounded-sm">
+                <i class="fa-solid fa-graduation-cap text-3xl md:text-4xl text-gold mb-6"></i>
+                <h3 class="font-serif text-2xl md:text-3xl mb-4">The Styling Academy</h3>
+                <p class="text-sm md:text-base text-gray-400 mb-8 font-light">
+                    Turn your passion into a high-income profession. Learn the exact techniques, formulations, and business strategies used behind the chair to build a thriving career in the beauty industry.
+                </p>
+                <a href="https://wa.me/919310727939" target="_blank" class="inline-block px-6 py-3 bg-gold text-black hover:bg-white transition uppercase text-xs tracking-wider w-full sm:w-auto">Enroll in Masterclass</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-16 md:py-24 px-4 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 md:mb-16 gs-reveal">
+                <h2 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm mb-2">The Archive</h2>
+                <h3 class="font-serif text-3xl sm:text-4xl md:text-5xl">Featured Transformations</h3>
+                <p class="text-gray-400 mt-4 font-light text-sm md:text-base">Explore our latest work. Tap to view the full transformation on Instagram.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                
+                <a href="https://www.instagram.com/reel/C6xudBcp8KF/?igsh=MTIwaXduMm0zbW81eA==" target="_blank" class="group relative h-64 md:h-80 overflow-hidden flex items-center justify-center gs-reveal border border-gray-800 hover:border-gold transition duration-500 rounded-sm bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80');">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 group-hover:bg-opacity-30 transition duration-500 z-0"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 z-0"></div>
+                    <i class="fa-brands fa-instagram text-3xl md:text-4xl text-white opacity-90 group-hover:text-gold transition transform group-hover:scale-125 z-10 drop-shadow-lg"></i>
+                    <span class="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-serif text-base md:text-lg z-10 text-white drop-shadow-md">View Reel 1</span>
+                </a>
+
+                <a href="https://www.instagram.com/reel/CmDpJ7cJP9J/?igsh=b2R3M2s4d2Nlbjho" target="_blank" class="group relative h-64 md:h-80 overflow-hidden flex items-center justify-center gs-reveal border border-gray-800 hover:border-gold transition duration-500 rounded-sm bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80');">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 group-hover:bg-opacity-30 transition duration-500 z-0"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 z-0"></div>
+                    <i class="fa-brands fa-instagram text-3xl md:text-4xl text-white opacity-90 group-hover:text-gold transition transform group-hover:scale-125 z-10 drop-shadow-lg"></i>
+                    <span class="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-serif text-base md:text-lg z-10 text-white drop-shadow-md">View Reel 2</span>
+                </a>
+
+                <a href="https://www.instagram.com/reel/CXBDR8HpJop/?igsh=a2lubDg5MmFsbjBp" target="_blank" class="group relative h-64 md:h-80 overflow-hidden flex items-center justify-center gs-reveal border border-gray-800 hover:border-gold transition duration-500 rounded-sm bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80');">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 group-hover:bg-opacity-30 transition duration-500 z-0"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 z-0"></div>
+                    <i class="fa-brands fa-instagram text-3xl md:text-4xl text-white opacity-90 group-hover:text-gold transition transform group-hover:scale-125 z-10 drop-shadow-lg"></i>
+                    <span class="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-serif text-base md:text-lg z-10 text-white drop-shadow-md">View Reel 3</span>
+                </a>
+
+                <a href="https://www.instagram.com/reel/CNmcZeipoYL/?igsh=MXZ0NXQzMmt2NjF6cA==" target="_blank" class="group relative h-64 md:h-80 overflow-hidden flex items-center justify-center gs-reveal border border-gray-800 hover:border-gold transition duration-500 rounded-sm bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80');">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 group-hover:bg-opacity-30 transition duration-500 z-0"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 z-0"></div>
+                    <i class="fa-brands fa-instagram text-3xl md:text-4xl text-white opacity-90 group-hover:text-gold transition transform group-hover:scale-125 z-10 drop-shadow-lg"></i>
+                    <span class="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-serif text-base md:text-lg z-10 text-white drop-shadow-md">View Reel 4</span>
+                </a>
+
+                <a href="https://www.instagram.com/reel/CxzeCaep5qj/?igsh=MTU5enQ2cTZ4Y3QwdQ==" target="_blank" class="group relative h-64 md:h-80 overflow-hidden flex items-center justify-center gs-reveal border border-gray-800 hover:border-gold transition duration-500 rounded-sm bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=800&q=80');">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 group-hover:bg-opacity-30 transition duration-500 z-0"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 z-0"></div>
+                    <i class="fa-brands fa-instagram text-3xl md:text-4xl text-white opacity-90 group-hover:text-gold transition transform group-hover:scale-125 z-10 drop-shadow-lg"></i>
+                    <span class="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-serif text-base md:text-lg z-10 text-white drop-shadow-md">View Reel 5</span>
+                </a>
+
+                <a href="https://www.instagram.com/reel/CxxJIuFJ4VX/?igsh=OGhkbGYyMDU3bDdz" target="_blank" class="group relative h-64 md:h-80 overflow-hidden flex items-center justify-center gs-reveal border border-gray-800 hover:border-gold transition duration-500 rounded-sm bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=800&q=80');">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 group-hover:bg-opacity-30 transition duration-500 z-0"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 z-0"></div>
+                    <i class="fa-brands fa-instagram text-3xl md:text-4xl text-white opacity-90 group-hover:text-gold transition transform group-hover:scale-125 z-10 drop-shadow-lg"></i>
+                    <span class="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-serif text-base md:text-lg z-10 text-white drop-shadow-md">View Reel 6</span>
+                </a>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://instagram.com/hairstylist_vinod_8285" target="_blank" class="text-gray-400 hover:text-gold transition text-sm md:text-base"><i class="fa-brands fa-instagram mr-2"></i> Follow @hairstylist_vinod_8285 for more</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 md:py-16 text-center border-t border-gray-800 glass-panel gs-reveal px-4">
+        <h2 class="font-serif text-2xl md:text-3xl mb-6">Ready to upgrade your style or career?</h2>
+        <div class="flex justify-center gap-6 mb-8 text-gray-400">
+            <a href="mailto:vinodkb0707@gmail.com" class="hover:text-gold"><i class="fa-solid fa-envelope text-xl"></i></a>
+            <a href="https://instagram.com/hairstylist_vinod_8285" target="_blank" class="hover:text-gold"><i class="fa-brands fa-instagram text-xl"></i></a>
+            <a href="https://wa.me/919310727939" target="_blank" class="hover:text-gold"><i class="fa-solid fa-phone text-xl"></i></a>
+        </div>
+        <p class="text-xs md:text-sm text-gray-600">&copy; 2026 Hairstylist Vinod. All Rights Reserved.</p>
+    </footer>
+
+    <a href="https://wa.me/919310727939" target="_blank" class="whatsapp-btn" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // --- Three.js Premium Particle Background Setup ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Create elegant flowing particles
+        const geometry = new THREE.BufferGeometry();
+        // Reduce particle count on mobile for performance
+        const isMobile = window.innerWidth < 768;
+        const particlesCount = isMobile ? 800 : 1500; 
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 10;
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        
+        // Gold tinted particles
+        const material = new THREE.PointsMaterial({
+            size: 0.005,
+            color: 0xd4af37,
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(geometry, material);
+        scene.add(particlesMesh);
+        camera.position.z = 3;
+
+        // Mouse interaction variables
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+
+        // Only add mouse movement on non-touch devices
+        if (!isMobile) {
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+        }
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+
+            targetX = mouseX * 0.001;
+            targetY = mouseY * 0.001;
+
+            particlesMesh.rotation.y += 0.001;
+            particlesMesh.rotation.x += 0.0005;
+
+            if (!isMobile) {
+                particlesMesh.rotation.y += 0.05 * (targetX - particlesMesh.rotation.y);
+                particlesMesh.rotation.x += 0.05 * (targetY - particlesMesh.rotation.x);
+            }
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- GSAP Scroll Animations ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        const revealElements = document.querySelectorAll('.gs-reveal');
+        revealElements.forEach((elem) => {
+            gsap.fromTo(elem, 
+                { autoAlpha: 0, y: 30 }, 
+                {
+                    duration: 1, 
+                    autoAlpha: 1, 
+                    y: 0,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: "top 90%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+    </script>
+</body>
+</html>
